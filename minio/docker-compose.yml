@@ -1,6 +1,6 @@
 services:
   minio:
-    image: "focker.ir/minio/minio:latest"
+    image: "minio/minio:latest"
     volumes:
       - minio_data:/mnt/data
       - "./certs/:/etc/minio/certs:ro"

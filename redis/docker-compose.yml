@@ -1,6 +1,6 @@
 services:
   redis:
-    image: focker.ir/redis:latest
+    image: redis:latest
     command: redis-server --bind 0.0.0.0
     networks:
       - "dockernet"

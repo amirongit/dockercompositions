@@ -1,6 +1,6 @@
 services:
   nats:
-    image: focker.ir/nats:latest
+    image: nats:latest
     ports:
       - "4222:4222"
       - "8222:8222"

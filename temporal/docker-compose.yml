@@ -1,6 +1,6 @@
 services:
   temporal:
-    image: focker.ir/temporalio/auto-setup:${TEMPORAL_VERSION}
+    image: temporalio/auto-setup:${TEMPORAL_VERSION}
     networks:
       - dockernet
     ports:
@@ -25,7 +25,7 @@ services:
         max-file: "2"
         compress: "true"
   admin-tools:
-    image: focker.ir/temporalio/admin-tools
+    image: temporalio/admin-tools
     networks:
       - dockernet
     depends_on:
@@ -43,7 +43,7 @@ services:
         max-file: "2"
         compress: "true"
   ui:
-    image: focker.ir/temporalio/ui
+    image: temporalio/ui
     networks:
       - dockernet
     depends_on:

@@ -27,14 +27,14 @@ Naming quirks that are **deliberate, do not "fix"**:
 
 ## Image sourcing
 
-- Docker Hub images are referenced through the `focker.ir/` mirror because Docker Hub returns
-  403 (sanctions) from this environment. **Any new Docker Hub image gets the `focker.ir/` prefix.**
-- `ghcr.io/...` and `quay.io/...` are reachable and are used as-is (no mirror prefix).
+- Images are referenced by their real registry paths: bare names (`postgres:latest`) are Docker
+  Hub, `docker.elastic.co/...` is the Elastic stack, and `ghcr.io/...` / `quay.io/...` are used
+  as-is. No mirror prefixes.
 - Tags are not to be bumped as a drive-by change: some stacks pin (`STACK_VERSION`,
   `TEMPORAL_VERSION`, `keycloak:26.4.7`, `vector:0.46.1-alpine`), others float on `latest`.
   Never probe/pull/unpin images just to "tidy" a file.
 - `postgresql-pgvector/PGVector.Dockerfile` is the only local build; it layers the `vector`
-  extension on top of `focker.ir/postgres:latest`.
+  extension on top of `postgres:latest`.
 
 ## Networking
 
@@ -138,7 +138,7 @@ typos and YAML errors without starting containers.
 
 1. `mkdir <name> && cd <name>` — the service inside is named after the directory, and that name
    must be unused on `dockernet`.
-2. `docker-compose.yml` with: `focker.ir/`-prefixed image, `restart`, `logging`,
+2. `docker-compose.yml` with: full image reference, `restart`, `logging`,
    quoted `ports`, `volumes` under a stack-prefixed named volume, and
    ```yaml
    networks:
