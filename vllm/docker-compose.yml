@@ -1,0 +1,28 @@
+services:
+  vllm-bge-m3:
+    image: "vllm/vllm-openai-cpu:latest-x86_64"
+    command: "BAAI/bge-m3 --runner pooling --hf-overrides '{\"architectures\":[\"BgeM3EmbeddingModel\"]}' --pooler-config.task embed --host 0.0.0.0 --port 4201 --max-num-seqs 16 --max-num-batched-tokens 2048 --max-model-len 2048"
+    environment:
+      HF_HOME: /hf-cache
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      VLLM_CPU_OMP_THREADS_BIND: "auto"
+    shm_size: "1g"
+    ports:
+      - "4201:4201"
+    volumes:
+      - "${HOME}/.cache/huggingface:/hf-cache:ro"
+    restart: "unless-stopped"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+        compress: "true"
+    networks:
+      - dockernet
+
+networks:
+  dockernet:
+    external: true
+    name: "dockernet"
