@@ -1,7 +1,7 @@
 services:
   vllm-bge-m3:
     image: "vllm/vllm-openai-cpu:latest-x86_64"
-    command: "BAAI/bge-m3 --runner pooling --hf-overrides '{\"architectures\":[\"BgeM3EmbeddingModel\"]}' --pooler-config.task embed --host 0.0.0.0 --port 4201 --max-num-seqs 16 --max-num-batched-tokens 2048 --max-model-len 2048"
+    command: "BAAI/bge-m3 --runner pooling --hf-overrides '{\"architectures\":[\"BgeM3EmbeddingModel\"]}' --pooler-config.task embed --host 0.0.0.0 --port 4201 --max-num-seqs 32 --max-num-batched-tokens 8192 --max-model-len 8192"
     environment:
       HF_HOME: /hf-cache
       HF_HUB_OFFLINE: "1"
