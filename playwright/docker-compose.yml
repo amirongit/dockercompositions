@@ -1,6 +1,6 @@
 services:
   playwright:
-    image: ghcr.io/firecrawl/playwright-service:latest
+    image: ghcr.io/firecrawl/playwright-service:${PLAYWRIGHT_SERVICE_TAG}
     environment:
       - "PORT=${PORT}"
       - "PROXY_SERVER=${PROXY_SERVER}"

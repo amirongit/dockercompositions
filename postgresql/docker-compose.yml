@@ -3,7 +3,7 @@ services:
     environment:
       - "POSTGRES_USER=${POSTGRES_USER}"
       - "POSTGRES_PASSWORD=${POSTGRES_PASSWORD}"
-    image: postgres:latest
+    image: postgres:${POSTGRES_TAG}
     networks:
       - "dockernet"
     ports:

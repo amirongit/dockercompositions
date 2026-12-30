@@ -1,6 +1,6 @@
 services:
   nats:
-    image: nats:latest
+    image: nats:${NATS_TAG}
     ports:
       - "4222:4222"
       - "8222:8222"

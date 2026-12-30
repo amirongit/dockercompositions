@@ -1,6 +1,6 @@
 services:
   nuq-postgres:
-    image: ghcr.io/firecrawl/nuq-postgres:latest
+    image: ghcr.io/firecrawl/nuq-postgres:${NUQ_POSTGRES_TAG}
     environment:
       - "POSTGRES_USER=${POSTGRES_USER}"
       - "POSTGRES_PASSWORD=${POSTGRES_PASSWORD}"

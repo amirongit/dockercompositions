@@ -2,6 +2,16 @@
 
 ready to go docker compose configurations; not intended to be used in production environments.
 
+## starrocks
+
+Minimal single-FE + single-BE POC adapted from the [StarRocks demo compose](https://github.com/StarRocks/demo/tree/master/deploy/docker-compose).
+Connect with `mysql -h 127.0.0.1 -P9030 -uroot`, then `SHOW BACKENDS\G` (check `Alive: true`); FE HTTP UI is on port 8030.
+
+`HOST_TYPE=FQDN` makes FE and BE register their hostnames (`starrocks-fe`, `starrocks-be`), matching their compose service
+names on `dockernet`. For external clients that query FE for BE endpoints (e.g. the Flink-StarRocks connector), add
+`127.0.0.1 starrocks-fe starrocks-be` to `/etc/hosts`; plain `mysql` access via `127.0.0.1:9030` needs no host entries.
+Upstream notes root privilege is required when deploying with persistent volumes.
+
 ## elastic stack
 
 [this](https://www.elastic.co/blog/getting-started-with-the-elastic-stack-and-docker-compose) guide was used; couldn't set up filebeat because there was breaking changes. [this](https://github.com/elkninja/elastic-stack-docker-part-one/issues/31) didn't work with 8.17.4.

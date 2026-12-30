@@ -1,6 +1,6 @@
 services:
   minio:
-    image: "minio/minio:latest"
+    image: "minio/minio:${MINIO_TAG}"
     volumes:
       - minio_data:/mnt/data
       - "./certs/:/etc/minio/certs:ro"

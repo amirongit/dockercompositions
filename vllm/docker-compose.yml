@@ -1,6 +1,6 @@
 services:
   vllm-bge-m3:
-    image: "vllm/vllm-openai-cpu:latest-x86_64"
+    image: "vllm/vllm-openai-cpu:${VLLM_OPENAI_CPU_TAG}"
     command: "BAAI/bge-m3 --runner pooling --hf-overrides '{\"architectures\":[\"BgeM3EmbeddingModel\"]}' --pooler-config.task embed --host 0.0.0.0 --port 4201 --max-num-seqs 32 --max-num-batched-tokens 8192 --max-model-len 8192"
     environment:
       HF_HOME: /hf-cache

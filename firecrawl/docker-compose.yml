@@ -1,6 +1,6 @@
 services:
   firecrawl:
-    image: ghcr.io/firecrawl/firecrawl:latest
+    image: ghcr.io/firecrawl/firecrawl:${FIRECRAWL_TAG}
     command: ["node", "dist/src/harness.js", "--start-docker"]
     environment:
       - "HOST=${FC_HOST}"
@@ -42,7 +42,7 @@ services:
         compress: "true"
 
   firecrawl-mcp:
-    image: ghcr.io/firecrawl/firecrawl-mcp-server:latest
+    image: ghcr.io/firecrawl/firecrawl-mcp-server:${FIRECRAWL_MCP_SERVER_TAG}
     environment:
       - "HTTP_STREAMABLE_SERVER=${MCP_HTTP_STREAMABLE_SERVER}"
       - "HOST=${MCP_HOST}"

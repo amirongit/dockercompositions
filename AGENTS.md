@@ -17,9 +17,9 @@ One directory per stack; the directory name **is** the stack name.
   <extra files>          # configs bind-mounted into the container(s)
 ```
 
-Existing stacks: `elasticsearch` (es + kibana + cert setup), `keycloak`, `minio`, `nats`,
-`nuq-postgres`, `playwright`, `postgresql`, `postgresql-pgvector`, `rabbitmq`, `redis`,
-`temporal`, `vector`.
+Existing stacks: `elasticsearch` (es + kibana + cert setup), `firecrawl`, `keyclock`, `minio`,
+`nats`, `nuq-postgres`, `playwright`, `postgresql`, `postgresql-pgvector`, `rabbitmq`, `redis`,
+`starrocks`, `temporal`, `vector`, `vllm`.
 
 Naming quirks that are **deliberate, do not "fix"**:
 
@@ -30,11 +30,14 @@ Naming quirks that are **deliberate, do not "fix"**:
 - Images are referenced by their real registry paths: bare names (`postgres:latest`) are Docker
   Hub, `docker.elastic.co/...` is the Elastic stack, and `ghcr.io/...` / `quay.io/...` are used
   as-is. No mirror prefixes.
-- Tags are not to be bumped as a drive-by change: some stacks pin (`STACK_VERSION`,
-  `TEMPORAL_VERSION`, `keycloak:26.4.7`, `vector:0.46.1-alpine`), others float on `latest`.
-  Never probe/pull/unpin images just to "tidy" a file.
+- Tags are not to be bumped as a drive-by change: every image tag lives in that stack's
+  `env.template`/`.env` as `<image>_TAG` (one variable per distinct image, e.g.
+  `ELASTICSEARCH_TAG`, `KIBANA_TAG`, `KEYCLOAK_TAG=26.4.7`, `VECTOR_TAG=0.46.1-alpine`); some
+  pin a version, others float on `latest`. No literal tags in `image:`. Never probe/pull/unpin
+  images just to "tidy" a file.
 - `postgresql-pgvector/PGVector.Dockerfile` is the only local build; it layers the `vector`
-  extension on top of `postgres:latest`.
+  extension on top of `postgres:${POSTGRES_BASE_TAG}`, passed as a compose build arg, and tags
+  the result `postgres-pgvector:${POSTGRES_PGVECTOR_TAG}`.
 
 ## Networking
 
@@ -59,8 +62,9 @@ Consequences agents must keep in mind:
 
 - Renaming a service changes its DNS name, so every cross-stack consumer must be updated in the
   same change: `keyclock` → `jdbc:postgresql://postgresql:5432/keycloak` (`KC_DB_URL` in both
-  `.env` and `env.template`), `temporal` → `POSTGRES_SEEDS=postgresql` (DB `temporal`), and
-  firecrawl → `POSTGRES_HOST=nuq-postgres`. Renaming a service recreates containers but leaves
+  `.env` and `env.template`), `temporal` → `POSTGRES_SEEDS=postgresql` (both `.env` and
+  `env.template`, DB `temporal`), and firecrawl → `POSTGRES_HOST=nuq-postgres`. Renaming a service
+  recreates containers but leaves
   named volumes intact, so data survives.
 - `depends_on` only works inside a stack. Cross-stack ordering is manual: bring up the
   dependency stack first (e.g. `postgresql` before `temporal` and before `keyclock`).
@@ -73,11 +77,14 @@ Consequences agents must keep in mind:
   committed with placeholder values (`user`, `password`, empty for optional settings).
 - Every variable referenced by compose must exist in both `.env` and `env.template` — keep the
   key sets identical when adding one.
+- No bare-valued `environment:` entries in compose: every env var is `${VAR}` from `.env`, with
+  uppercase keys matching the container env name (dots → underscores). `vllm` is the one deliberate
+  exception — its 4 inline env vars stay in compose so it needs no `.env`.
 - Reference variables with braces, always: `${POSTGRES_USER}`. Bare `$VAR` is not used.
 - Compose loads `.env` from the **project directory** (the stack dir), so always run from there,
   or pass `-f <stack>/docker-compose.yml` (the file's directory still becomes the project dir).
-- A stack only gets an `env.template` if it interpolates at least one variable (`nats`, `redis`,
-  `vector` have none).
+- Every stack has an `env.template` and `.env` — even the smallest ones interpolate at least
+  their image tag.
 
 ## Conventions enforced in every compose file
 

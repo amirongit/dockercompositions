@@ -1,6 +1,6 @@
 services:
   redis:
-    image: redis:latest
+    image: redis:${REDIS_TAG}
     command: redis-server --bind 0.0.0.0
     networks:
       - "dockernet"

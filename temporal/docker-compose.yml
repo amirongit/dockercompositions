@@ -1,6 +1,6 @@
 services:
   temporal:
-    image: temporalio/auto-setup:${TEMPORAL_VERSION}
+    image: temporalio/auto-setup:${TEMPORAL_AUTO_SETUP_TAG}
     networks:
       - dockernet
     ports:
@@ -8,13 +8,13 @@ services:
     volumes:
       - "./dynamicconfig:/etc/temporal/config/dynamicconfig:ro"
     environment:
-      - DB=postgres12
+      - DB=${DB}
       - DB_NAME=${DB_NAME}
-      - POSTGRES_SEEDS=postgresql
-      - DB_PORT=5432
+      - POSTGRES_SEEDS=${POSTGRES_SEEDS}
+      - DB_PORT=${DB_PORT}
       - POSTGRES_USER=${DB_USER}
       - POSTGRES_PWD=${DB_PASSWORD}
-      - DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development-sql.yaml
+      - DYNAMIC_CONFIG_FILE_PATH=${DYNAMIC_CONFIG_FILE_PATH}
       - TEMPORAL_ADDRESS=${TEMPORAL_ADDRESS}
       - TEMPORAL_CLI_ADDRESS=${TEMPORAL_CLI_ADDRESS}
     restart: "unless-stopped"
@@ -25,7 +25,7 @@ services:
         max-file: "2"
         compress: "true"
   admin-tools:
-    image: temporalio/admin-tools
+    image: temporalio/admin-tools:${TEMPORAL_ADMIN_TOOLS_TAG}
     networks:
       - dockernet
     depends_on:
@@ -43,14 +43,14 @@ services:
         max-file: "2"
         compress: "true"
   ui:
-    image: temporalio/ui
+    image: temporalio/ui:${TEMPORAL_UI_TAG}
     networks:
       - dockernet
     depends_on:
       - temporal
     environment:
       - TEMPORAL_ADDRESS=${TEMPORAL_ADDRESS}
-      - TEMPORAL_CORS_ORIGINS=http://localhost:3000
+      - TEMPORAL_CORS_ORIGINS=${TEMPORAL_CORS_ORIGINS}
     ports:
       - "8080:8080"
     restart: "unless-stopped"

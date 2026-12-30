@@ -3,10 +3,12 @@ services:
     build:
       context: "."
       dockerfile: "PGVector.Dockerfile"
+      args:
+        POSTGRES_BASE_TAG: ${POSTGRES_BASE_TAG}
     environment:
       - "POSTGRES_USER=${POSTGRES_USER}"
       - "POSTGRES_PASSWORD=${POSTGRES_PASSWORD}"
-    image: postgres-pgvector:latest
+    image: postgres-pgvector:${POSTGRES_PGVECTOR_TAG}
     networks:
       - "dockernet"
     ports:
